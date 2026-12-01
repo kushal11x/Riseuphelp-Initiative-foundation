@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/card-studio-r9x4k",
+      "destination": "/card-studio-r9x4k.html"
+    },
+    {
+      "source": "/card-studio-r9x4k/",
+      "destination": "/card-studio-r9x4k.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
