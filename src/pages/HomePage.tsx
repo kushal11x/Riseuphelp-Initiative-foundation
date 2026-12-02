@@ -19,6 +19,7 @@ import type {
 import type { AppView } from '../components/Navbar';
 import type { LanguageMode } from '../data/translations';
 import { TRANSLATIONS } from '../data/translations';
+import { DRIVE_ITEMS } from '../data/mockData';
 
 interface HomePageProps {
   isIntroReady: boolean;
@@ -71,6 +72,9 @@ export const HomePage: React.FC<HomePageProps> = ({
   rightProfiles,
 }) => {
   const t = TRANSLATIONS[language] || TRANSLATIONS.en;
+  const winterBlanketItem =
+    driveItems?.find((d) => d.id === 'winter-blanket') ||
+    DRIVE_ITEMS.find((d) => d.id === 'winter-blanket');
 
   const handleSimulatedSponsor = (amount: number, _description: string) => {
     const qty = Math.max(1, Math.floor(amount / 65));
@@ -157,6 +161,78 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </motion.div>
       </div>
+
+      {/* WINTER BLANKET (KAMBAL) DISTRIBUTION FOR ROADSIDE HOMELESS (₹380) */}
+      {winterBlanketItem && (
+        <div className="max-w-7xl mx-auto w-full px-2 sm:px-4 pb-2">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#0f172a] via-[#134e4a] to-[#082f49] p-4 sm:p-6 text-white border border-teal-400/30 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4"
+          >
+            <div className="absolute top-0 left-0 w-72 h-72 bg-sky-400/10 rounded-full blur-3xl pointer-events-none -ml-20 -mt-20" />
+
+            <div className="flex items-center gap-4 text-left z-10">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-white/25 shrink-0 shadow-md bg-white/10">
+                <img
+                  src={winterBlanketItem.image || '/uploads/winter_blanket_seva.jpg'}
+                  alt="Winter Warm Blanket Distribution"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div>
+                <div className="flex items-center gap-2 flex-wrap mb-1">
+                  <span className="bg-sky-300 text-slate-950 font-bold text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full uppercase tracking-wider font-mono flex items-center gap-1.5">
+                    <span>❄️</span>
+                    <span>Winter Night Relief • Active Drive</span>
+                  </span>
+                  <span className="text-teal-200 text-xs font-medium">
+                    Roadside Homeless & Hospital Attendants • Jaipur
+                  </span>
+                </div>
+                <h3 className="text-lg sm:text-2xl font-bold tracking-tight text-white">
+                  Winter Kambal (Warm Blanket) Seva — ₹380 / Blanket
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-200/90 mt-0.5 max-w-2xl leading-relaxed">
+                  {language === 'hi'
+                    ? 'इस सर्दी में सड़क किनारे और अस्पतालों के बाहर खुले आसमान के नीचे सोने वाले बेसहारा लोगों को मोटा गरम कंबल (₹380 प्रति कंबल) रात में प्रत्यक्ष वितरित किया जा रहा है।'
+                    : language === 'hinglish'
+                    ? 'Is sardi me sadak kinare aur hospitals ke bahar sone wale zarooratmand logon ko mota garam kambal (₹380 per blanket) direct night drive me baanta ja raha hai.'
+                    : 'This winter, our volunteers are distributing thick, double-layer warm woolen blankets (₹380 per blanket) directly on cold nights to homeless individuals sleeping on roadsides and outside hospitals.'}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2.5 shrink-0 z-10 w-full md:w-auto">
+              <button
+                onClick={() =>
+                  onOpenSponsorModal(winterBlanketItem, {
+                    name: currentUser?.fullName || '',
+                    phone: currentUser?.phone || '',
+                    quantity: 1,
+                  })
+                }
+                className="flex-1 md:flex-none bg-[#FDB813] hover:bg-amber-400 text-neutral-950 font-bold text-xs sm:text-sm px-5 py-3 rounded-full transition-all shadow-md active:scale-95 cursor-pointer text-center"
+              >
+                Donate 1 Blanket (₹380)
+              </button>
+              <button
+                onClick={() =>
+                  onOpenSponsorModal(winterBlanketItem, {
+                    name: currentUser?.fullName || '',
+                    phone: currentUser?.phone || '',
+                    quantity: 5,
+                  })
+                }
+                className="flex-1 md:flex-none bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-full border border-white/25 transition-all cursor-pointer text-center"
+              >
+                Sponsor 5 (₹1,900)
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      )}
 
       {/* 4 HIGH-IMPACT DEDICATED INITIATIVE GATEWAY CARDS (NO ENDLESS SCROLLING) */}
       <div className="max-w-7xl mx-auto w-full px-2 sm:px-4 py-2">

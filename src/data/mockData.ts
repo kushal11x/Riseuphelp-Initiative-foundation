@@ -652,6 +652,27 @@ export const DRIVE_ITEMS: DriveItem[] = [
       secondary: "Multiple Family Kits"
     },
     status: "active"
+  },
+  {
+    id: "winter-blanket",
+    name: "Winter Warm Blanket (Kambal) for Roadside Homeless",
+    tagline: "Winter Night Relief Drive • Roadside Shelters & Jaipur Streets",
+    category: "livelihood",
+    price: 380,
+    unitLabel: "Warm Blanket",
+    targetCount: "2,000 Blankets Target",
+    deliveredCount: "640 Distributed",
+    percentage: 32,
+    color: "#0f766e",
+    badge: "Winter Night Seva",
+    image: "/uploads/winter_blanket_seva.jpg",
+    description: "Thick, heavy-duty double-layer winter woolen blankets (kambal) distributed directly on cold winter nights to homeless families, daily-wage workers, and elderly sleeping on roadsides and outside hospitals in Jaipur.",
+    impactMetrics: "640+ warm winter blankets distributed directly to roadside homeless individuals this winter.",
+    options: {
+      primary: "1 Warm Blanket (₹380)",
+      secondary: "Pack of 5 Blankets (₹1,900)"
+    },
+    status: "active"
   }
 ];
 
@@ -1270,6 +1291,12 @@ export const sanitizeDriveItems = (items: any[]): DriveItem[] => {
         secondary: "Stationery Pack"
       }
     };
+  }
+
+  const hasWinterBlanket = result.some((i) => i.id === 'winter-blanket');
+  if (!hasWinterBlanket) {
+    const defaultBlanket = DRIVE_ITEMS.find((i) => i.id === 'winter-blanket');
+    if (defaultBlanket) result.push(defaultBlanket);
   }
 
   return result;

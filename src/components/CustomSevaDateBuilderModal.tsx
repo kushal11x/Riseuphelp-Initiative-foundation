@@ -142,6 +142,16 @@ export const CustomSevaDateBuilderModal: React.FC<CustomSevaDateBuilderModalProp
       category: 'Mobility',
       image: '/uploads/IMG_20260730_134705_1789320665801_679437e732.jpg',
     },
+    {
+      id: 'blanket',
+      name: 'Winter Warm Blanket (Kambal)',
+      price: 380,
+      quantity: 0,
+      unitLabel: 'Warm Blanket',
+      icon: '🧣',
+      category: 'Winter Relief',
+      image: '/uploads/winter_blanket_seva.jpg',
+    },
   ]);
 
   // Dynamically sync photos if driveItems are updated from Admin Panel / Server
@@ -158,6 +168,7 @@ export const CustomSevaDateBuilderModal: React.FC<CustomSevaDateBuilderModalProp
           else if (item.id === 'firstaid') matched = driveItems.find((d) => d.id === 'first-aid-kit');
           else if (item.id === 'sewing') matched = driveItems.find((d) => d.id === 'sewing-machine');
           else if (item.id === 'wheelchair') matched = driveItems.find((d) => d.id === 'hospital-wheelchair');
+          else if (item.id === 'blanket') matched = driveItems.find((d) => d.id === 'winter-blanket');
 
           if (matched && matched.image) {
             return { ...item, image: matched.image };
