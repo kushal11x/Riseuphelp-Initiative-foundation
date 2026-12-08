@@ -162,7 +162,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </motion.div>
       </div>
 
-      {/* WINTER BLANKET (KAMBAL) DISTRIBUTION FOR ROADSIDE HOMELESS (₹380) */}
+      {/* WINTER BLANKET (KAMBAL) DISTRIBUTION FOR ROADSIDE HOMELESS (₹460) */}
       {winterBlanketItem && (
         <div className="max-w-7xl mx-auto w-full px-2 sm:px-4 pb-2">
           <motion.div
@@ -192,14 +192,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </span>
                 </div>
                 <h3 className="text-lg sm:text-2xl font-bold tracking-tight text-white">
-                  Winter Kambal (Warm Blanket) Seva — ₹380 / Blanket
+                  Winter Kambal (Warm Blanket) Seva — ₹460 / Blanket
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-200/90 mt-0.5 max-w-2xl leading-relaxed">
                   {language === 'hi'
-                    ? 'इस सर्दी में सड़क किनारे और अस्पतालों के बाहर खुले आसमान के नीचे सोने वाले बेसहारा लोगों को मोटा गरम कंबल (₹380 प्रति कंबल) रात में प्रत्यक्ष वितरित किया जा रहा है।'
+                    ? 'इस सर्दी में सड़क किनारे और अस्पतालों के बाहर खुले आसमान के नीचे सोने वाले बेसहारा लोगों को मोटा गरम कंबल (₹460 प्रति कंबल) रात में प्रत्यक्ष वितरित किया जा रहा है।'
                     : language === 'hinglish'
-                    ? 'Is sardi me sadak kinare aur hospitals ke bahar sone wale zarooratmand logon ko mota garam kambal (₹380 per blanket) direct night drive me baanta ja raha hai.'
-                    : 'This winter, our volunteers are distributing thick, double-layer warm woolen blankets (₹380 per blanket) directly on cold nights to homeless individuals sleeping on roadsides and outside hospitals.'}
+                    ? 'Is sardi me sadak kinare aur hospitals ke bahar sone wale zarooratmand logon ko mota garam kambal (₹460 per blanket) direct night drive me baanta ja raha hai.'
+                    : 'This winter, our volunteers are distributing thick, double-layer warm woolen blankets (₹460 per blanket) directly on cold nights to homeless individuals sleeping on roadsides and outside hospitals.'}
                 </p>
               </div>
             </div>
@@ -215,7 +215,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 }
                 className="flex-1 md:flex-none bg-[#FDB813] hover:bg-amber-400 text-neutral-950 font-bold text-xs sm:text-sm px-5 py-3 rounded-full transition-all shadow-md active:scale-95 cursor-pointer text-center"
               >
-                Donate 1 Blanket (₹380)
+                Donate 1 Blanket (₹460)
               </button>
               <button
                 onClick={() =>
@@ -227,7 +227,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 }
                 className="flex-1 md:flex-none bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-full border border-white/25 transition-all cursor-pointer text-center"
               >
-                Sponsor 5 (₹1,900)
+                Sponsor 5 (₹2,300)
               </button>
             </div>
           </motion.div>

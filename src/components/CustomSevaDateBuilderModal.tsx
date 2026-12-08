@@ -145,7 +145,7 @@ export const CustomSevaDateBuilderModal: React.FC<CustomSevaDateBuilderModalProp
     {
       id: 'blanket',
       name: 'Winter Warm Blanket (Kambal)',
-      price: 380,
+      price: 460,
       quantity: 0,
       unitLabel: 'Warm Blanket',
       icon: '🧣',

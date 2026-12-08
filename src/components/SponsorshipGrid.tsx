@@ -445,7 +445,7 @@ export const SponsorshipGrid: React.FC<SponsorshipGridProps> = ({
                         className="w-full text-xs bg-neutral-50 border border-neutral-200 rounded-lg px-2.5 py-1.5 text-neutral-800 focus:bg-white focus:border-emerald-800 focus:outline-none transition-colors font-medium"
                       >
                         <option value="Fresh Whole Tender Coconut (RUHS Bedside)">🥥 Fresh Coconut (₹65/pc)</option>
-                        <option value="Winter Warm Blanket (Roadside Kambal Seva)">🧣 Winter Warm Blanket / Kambal (₹380/pc)</option>
+                        <option value="Winter Warm Blanket (Roadside Kambal Seva)">🧣 Winter Warm Blanket / Kambal (₹460/pc)</option>
                         <option value="Immunity Juice Packs (Hospital Recovery)">🍊 Immunity Packs (₹65/pk)</option>
                         <option value="Nutritional Wholesome Meal Box">🍲 Meal Box (₹70/meal)</option>
                         <option value="Fresh Anar Cold-Pressed Juice">🥤 Anar Juice (₹70/btl)</option>
