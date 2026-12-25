@@ -184,11 +184,11 @@ export const WinterHeaterCampaign: React.FC<WinterHeaterCampaignProps> = ({
 
           {/* Right Banner Visual */}
           <div className="lg:col-span-5">
-            <div className="relative rounded-2xl overflow-hidden border-2 border-[#FDB813]/40 shadow-2xl aspect-[4/3] bg-[#042b1e]">
+            <div className="relative rounded-2xl overflow-hidden border-2 border-[#FDB813]/40 shadow-2xl aspect-[4/4] sm:aspect-[5/4] lg:aspect-[4/4] bg-[#042b1e]">
               <img
                 src="/uploads/winter_heater_seva.jpg"
-                alt="Warm winter heater comfort for families in need"
-                className="w-full h-full object-cover"
+                alt="Rise Up Help Initiative Foundation Winter Room Heater"
+                className="w-full h-full object-cover object-[center_75%]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
               <div className="absolute bottom-3 left-3 right-3 bg-black/55 backdrop-blur-md border border-white/15 rounded-xl p-3 flex items-center justify-between gap-3">

@@ -115,57 +115,6 @@ export const HomePage: React.FC<HomePageProps> = ({
         driveItems={driveItems}
       />
 
-      {/* PROMINENT DEVUTTHANA EKADASHI (21 NOV) LIVE SEVA HIGHLIGHT CARD */}
-      <div className="max-w-7xl mx-auto w-full px-2 sm:px-4 pt-1 pb-2">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#03261a] via-[#084c36] to-[#021c13] p-4 sm:p-6 text-white border border-emerald-400/30 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4"
-        >
-          {/* Subtle background glow */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-amber-400/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-
-          <div className="flex items-center gap-4 text-left z-10">
-            <div className="w-13 h-13 sm:w-16 sm:h-16 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 shadow-inner">
-              <span className="text-2xl sm:text-3xl">🥥</span>
-            </div>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap mb-1">
-                <span className="bg-[#FDB813] text-neutral-950 font-bold text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full uppercase tracking-wider font-mono flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse inline-block" />
-                  Live Today • 21 Nov • Devutthana Ekadashi
-                </span>
-                <span className="text-emerald-200 text-xs font-medium">
-                  RUHS State Cancer College & SMS Hospital, Jaipur
-                </span>
-              </div>
-              <h3 className="text-lg sm:text-2xl font-bold tracking-tight text-white">
-                Devutthana (Prabodhini) Ekadashi Maha Seva
-              </h3>
-              <p className="text-xs sm:text-sm text-emerald-100/90 mt-0.5 max-w-2xl leading-relaxed">
-                Today on sacred Devutthana Ekadashi (Dev Uthani Gyaras), fresh tender green coconuts (₹65) & pure taaza anaar juice (₹70) are being served live bedside to cancer patients across government hospital wards.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2.5 shrink-0 z-10 w-full md:w-auto">
-            <button
-              onClick={() => onNavigateView('hospital-seva')}
-              className="flex-1 md:flex-none bg-[#FDB813] hover:bg-amber-400 text-neutral-950 font-bold text-xs sm:text-sm px-5 py-3 rounded-full transition-all shadow-md active:scale-95 cursor-pointer text-center"
-            >
-              Sponsor Today's Seva (₹65)
-            </button>
-            <button
-              onClick={() => onNavigateView('ekadashi')}
-              className="flex-1 md:flex-none bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm px-4 py-3 rounded-full border border-white/25 transition-all cursor-pointer text-center"
-            >
-              Ekadashi Calendar
-            </button>
-          </div>
-        </motion.div>
-      </div>
-
       {/* WINTER BLANKET (KAMBAL) DISTRIBUTION FOR ROADSIDE HOMELESS (₹460) */}
       {winterBlanketItem && (
         <div className="max-w-7xl mx-auto w-full px-2 sm:px-4 pb-2">
