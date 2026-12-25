@@ -10,6 +10,8 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  PlayCircle,
+  ExternalLink,
 } from 'lucide-react';
 import type { DriveItem, DonorProfile } from '../types';
 import { DRIVE_ITEMS } from '../data/mockData';
@@ -104,6 +106,16 @@ export const WinterHeaterCampaign: React.FC<WinterHeaterCampaignProps> = ({
         }
       }, 120);
     }
+  };
+
+  const handleWatchVideo = () => {
+    setIsDetailsOpen(true);
+    setTimeout(() => {
+      const el = document.getElementById('winter-heater-video');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 150);
   };
 
   const triggerDonation = (overrideHeaters?: number) => {
@@ -235,6 +247,17 @@ export const WinterHeaterCampaign: React.FC<WinterHeaterCampaignProps> = ({
                 ) : (
                   <ChevronDown className="w-4 h-4 text-[#FDB813]" />
                 )}
+              </motion.button>
+
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={handleWatchVideo}
+                className="bg-orange-500/20 hover:bg-orange-500/35 text-amber-100 font-bold text-sm px-5 py-3.5 rounded-full border border-orange-400/50 transition-all cursor-pointer flex items-center gap-2 backdrop-blur-sm"
+              >
+                <PlayCircle className="w-4 h-4 text-[#FDB813]" />
+                <span>Watch Video</span>
               </motion.button>
             </div>
           </div>
@@ -482,6 +505,48 @@ export const WinterHeaterCampaign: React.FC<WinterHeaterCampaignProps> = ({
                   </motion.button>
                 </motion.div>
               </div>
+
+              {/* CAMPAIGN VIDEO SECTION */}
+              <motion.div
+                id="winter-heater-video"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.18 }}
+                className="bg-gradient-to-br from-[#063a29] via-[#084c36] to-[#1f160f] rounded-3xl p-5 sm:p-8 border border-amber-400/35 shadow-xl text-white"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 bg-orange-500/20 border border-orange-400/40 text-amber-200 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1.5">
+                      <PlayCircle className="w-3.5 h-3.5 text-orange-400" />
+                      <span>Campaign Video • Ground Appeal</span>
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#FAF8F5]">
+                      Watch Our Winter Heater Drive Video
+                    </h3>
+                  </div>
+
+                  <a
+                    href="https://youtu.be/SZDqef7dD_Q?si=ojUi9ZdVXtC2QXIN"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-amber-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full border border-white/20 transition-all shrink-0 self-start sm:self-auto"
+                  >
+                    <span>Open on YouTube</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+
+                <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-amber-400/30 shadow-2xl bg-black">
+                  <iframe
+                    src="https://www.youtube-nocookie.com/embed/SZDqef7dD_Q?rel=0"
+                    title="Bring Warmth This Winter — Rise Up Help Initiative Foundation"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    loading="lazy"
+                    className="w-full h-full border-0"
+                  />
+                </div>
+              </motion.div>
 
               {/* 3. CAMPAIGN IMPACT SECTION */}
               <motion.div
