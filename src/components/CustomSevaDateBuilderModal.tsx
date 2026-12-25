@@ -152,6 +152,16 @@ export const CustomSevaDateBuilderModal: React.FC<CustomSevaDateBuilderModalProp
       category: 'Winter Relief',
       image: '/uploads/winter_blanket_seva.jpg',
     },
+    {
+      id: 'heater',
+      name: 'Winter Room Heater (Kachi Basti)',
+      price: 350,
+      quantity: 0,
+      unitLabel: 'Heater',
+      icon: '🔥',
+      category: 'Winter Relief',
+      image: '/uploads/winter_heater_seva.jpg',
+    },
   ]);
 
   // Dynamically sync photos if driveItems are updated from Admin Panel / Server
@@ -169,6 +179,7 @@ export const CustomSevaDateBuilderModal: React.FC<CustomSevaDateBuilderModalProp
           else if (item.id === 'sewing') matched = driveItems.find((d) => d.id === 'sewing-machine');
           else if (item.id === 'wheelchair') matched = driveItems.find((d) => d.id === 'hospital-wheelchair');
           else if (item.id === 'blanket') matched = driveItems.find((d) => d.id === 'winter-blanket');
+          else if (item.id === 'heater') matched = driveItems.find((d) => d.id === 'winter-heater');
 
           if (matched && matched.image) {
             return { ...item, image: matched.image };

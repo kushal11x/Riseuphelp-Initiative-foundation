@@ -438,6 +438,7 @@ export const SponsorshipGrid: React.FC<SponsorshipGridProps> = ({
                           else if (e.target.value.includes('Meal') || e.target.value.includes('Pomegranate') || e.target.value.includes('Anar')) setSelectedDriveItem(items[1]);
                           else if (e.target.value.includes('Wheelchair')) setSelectedDriveItem(items.find(d => d.id === 'hospital-wheelchair') || items[0]);
                           else if (e.target.value.includes('Blanket') || e.target.value.includes('Kambal')) setSelectedDriveItem(items.find(d => d.id === 'winter-blanket') || items[0]);
+                          else if (e.target.value.includes('Heater')) setSelectedDriveItem(items.find(d => d.id === 'winter-heater') || items[0]);
                           else if (e.target.value.includes('First Aid') || e.target.value.includes('Emergency') || e.target.value.includes('STEM')) setSelectedDriveItem(items.find(d => d.id === 'first-aid-kit') || items[0]);
                           else if (e.target.value.includes('Sewing')) setSelectedDriveItem(items.find(d => d.id === 'sewing-machine') || items[0]);
                           else setSelectedDriveItem(items[2]);
@@ -446,6 +447,7 @@ export const SponsorshipGrid: React.FC<SponsorshipGridProps> = ({
                       >
                         <option value="Fresh Whole Tender Coconut (RUHS Bedside)">🥥 Fresh Coconut (₹65/pc)</option>
                         <option value="Winter Warm Blanket (Roadside Kambal Seva)">🧣 Winter Warm Blanket / Kambal (₹460/pc)</option>
+                        <option value="Winter Room Heater (Kachi Basti Relief)">🔥 Winter Room Heater (₹350/pc)</option>
                         <option value="Immunity Juice Packs (Hospital Recovery)">🍊 Immunity Packs (₹65/pk)</option>
                         <option value="Nutritional Wholesome Meal Box">🍲 Meal Box (₹70/meal)</option>
                         <option value="Fresh Anar Cold-Pressed Juice">🥤 Anar Juice (₹70/btl)</option>

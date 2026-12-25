@@ -7,6 +7,7 @@ import { SlidingMediaMatrix } from '../components/SlidingMediaMatrix';
 import { ImpactLedger } from '../components/ImpactLedger';
 import { ImpactSimulator } from '../components/ImpactSimulator';
 import { ClosingEcosystem } from '../components/ClosingEcosystem';
+import { WinterHeaterCampaign } from '../components/WinterHeaterCampaign';
 import { Footer } from '../components/Footer';
 import type {
   DriveItem,
@@ -75,6 +76,9 @@ export const HomePage: React.FC<HomePageProps> = ({
   const winterBlanketItem =
     driveItems?.find((d) => d.id === 'winter-blanket') ||
     DRIVE_ITEMS.find((d) => d.id === 'winter-blanket');
+  const winterHeaterItem =
+    driveItems?.find((d) => d.id === 'winter-heater') ||
+    DRIVE_ITEMS.find((d) => d.id === 'winter-heater');
 
   const handleSimulatedSponsor = (amount: number, _description: string) => {
     const qty = Math.max(1, Math.floor(amount / 65));
@@ -233,6 +237,13 @@ export const HomePage: React.FC<HomePageProps> = ({
           </motion.div>
         </div>
       )}
+
+      {/* WINTER HEATER DONATION CAMPAIGN: BRING WARMTH THIS WINTER (₹350) */}
+      <WinterHeaterCampaign
+        onOpenSponsorModal={onOpenSponsorModal}
+        currentUser={currentUser}
+        heaterItem={winterHeaterItem}
+      />
 
       {/* 4 HIGH-IMPACT DEDICATED INITIATIVE GATEWAY CARDS (NO ENDLESS SCROLLING) */}
       <div className="max-w-7xl mx-auto w-full px-2 sm:px-4 py-2">

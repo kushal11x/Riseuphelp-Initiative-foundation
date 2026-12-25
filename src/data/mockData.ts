@@ -673,6 +673,27 @@ export const DRIVE_ITEMS: DriveItem[] = [
       secondary: "Pack of 5 Blankets (₹2,300)"
     },
     status: "active"
+  },
+  {
+    id: "winter-heater",
+    name: "Winter Room Heater — Bring Warmth This Winter",
+    tagline: "Kachi Basti Winter Relief • Safe Room Heaters for Slum Families",
+    category: "livelihood",
+    price: 350,
+    unitLabel: "Heater",
+    targetCount: "Community Goal",
+    deliveredCount: "Active Drive",
+    percentage: 0,
+    color: "#ea580c",
+    badge: "Bring Warmth This Winter",
+    image: "/uploads/winter_heater_seva.jpg",
+    description: "Safe, energy-efficient winter room heaters provided to underprivileged families living in Kachi Bastis to protect children, elderly, and mothers from harsh winter cold.",
+    impactMetrics: "Every ₹350 contribution provides 1 warm heater to a needy family in Kachi Bastis.",
+    options: {
+      primary: "1 Heater (₹350)",
+      secondary: "5 Heaters (₹1,750)"
+    },
+    status: "active"
   }
 ];
 
@@ -1304,6 +1325,19 @@ export const sanitizeDriveItems = (items: any[]): DriveItem[] => {
     };
   } else if (defaultBlanket) {
     result.push(defaultBlanket);
+  }
+
+  const heaterIndex = result.findIndex((i) => i.id === 'winter-heater');
+  const defaultHeater = DRIVE_ITEMS.find((i) => i.id === 'winter-heater');
+  if (heaterIndex >= 0 && defaultHeater) {
+    result[heaterIndex] = {
+      ...result[heaterIndex],
+      price: 350,
+      image: '/uploads/winter_heater_seva.jpg',
+      options: defaultHeater.options,
+    };
+  } else if (defaultHeater) {
+    result.push(defaultHeater);
   }
 
   return result;
