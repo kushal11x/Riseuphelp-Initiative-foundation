@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, Sparkles, Video, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Heart, Sparkles, Video, ArrowRight, ShieldCheck, Snowflake } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { WinterSnowfall } from './WinterSnowfall';
 
 interface PreloaderIntroProps {
   onComplete: () => void;
@@ -299,10 +300,10 @@ export const PreloaderIntro: React.FC<PreloaderIntroProps> = ({
 
   // Dynamic status text based on progress
   const getStatusText = () => {
-    if (progress < 35) return 'Initializing Transparency Ledger';
-    if (progress < 70) return 'Verifying Section 8 Jaipur Nodes';
-    if (progress < 100) return 'Connecting RUHS & SMS Hospital Feeds';
-    return 'Verification Complete • System Ready';
+    if (progress < 35) return 'Preparing Winter Warmth & Relief Drives';
+    if (progress < 70) return 'Connecting Kachi Basti & Hospital Nodes';
+    if (progress < 100) return 'Loading Blanket & Heater Seva Feeds';
+    return 'Winter Relief Portal Ready • Welcome ❄️';
   };
 
   if (typeof document === 'undefined') return null;
@@ -319,13 +320,16 @@ export const PreloaderIntro: React.FC<PreloaderIntroProps> = ({
               ease: [0.76, 0, 0.24, 1], // Luxurious cinematic shutter curve
             },
           }}
-          className={`fixed inset-0 z-[100] ${isGreenScreen ? 'bg-[#00FF00]' : 'bg-[#07130e]'} flex flex-col items-center justify-between p-4 sm:p-10 text-white select-none overflow-hidden transition-colors duration-300`}
+          className={`fixed inset-0 z-[100] ${isGreenScreen ? 'bg-[#00FF00]' : 'bg-gradient-to-b from-[#06131f] via-[#07222b] to-[#071a16]'} flex flex-col items-center justify-between p-4 sm:p-10 text-white select-none overflow-hidden transition-colors duration-300`}
         >
-          {/* Subtle Ambient Radial Glow (hidden on pure green screen for clean chroma key) */}
+          {/* Subtle Ambient Winter Frost + Hearth Glow & Snowfall (hidden on pure green screen for clean chroma key) */}
           {!isGreenScreen && (
             <>
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(253,184,19,0.15)_0%,transparent_60%)] pointer-events-none" />
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(8,76,54,0.38)_0%,transparent_70%)] pointer-events-none" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(125,211,252,0.16)_0%,transparent_58%)] pointer-events-none" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_55%,rgba(253,184,19,0.11)_0%,transparent_65%)] pointer-events-none" />
+              <div className="absolute inset-0 z-10 pointer-events-none">
+                <WinterSnowfall />
+              </div>
             </>
           )}
 
@@ -545,18 +549,22 @@ export const PreloaderIntro: React.FC<PreloaderIntroProps> = ({
               ) : (
                 /* Progress Bar Counter */
                 <div className="w-full max-w-xs sm:max-w-sm flex flex-col items-center gap-2.5">
-                  <div className="w-full flex justify-between items-baseline text-[11px] font-mono text-neutral-400">
-                    <span className="flex items-center gap-1.5 text-emerald-400 truncate max-w-[220px]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping flex-shrink-0" />
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-400/10 border border-sky-300/30 text-[10px] font-mono uppercase tracking-widest text-sky-200 backdrop-blur-sm">
+                    <Snowflake className="w-3 h-3 text-sky-300" />
+                    <span>Bring Warmth This Winter • 2026</span>
+                  </div>
+                  <div className="w-full flex justify-between items-baseline text-[11px] font-mono text-sky-200/80">
+                    <span className="flex items-center gap-1.5 text-sky-300 truncate max-w-[230px]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-sky-300 animate-ping flex-shrink-0" />
                       <span className="truncate">{getStatusText()}</span>
                     </span>
                     <span className="font-bold text-white font-mono text-xs">{progress}%</span>
                   </div>
 
                   {/* Progress Track */}
-                  <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden p-0.5 border border-white/5">
+                  <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden p-0.5 border border-sky-200/15">
                     <motion.div
-                      className="h-full bg-gradient-to-r from-[#FDB813] via-emerald-400 to-[#FDB813] rounded-full"
+                      className="h-full bg-gradient-to-r from-sky-300 via-[#FDB813] to-emerald-400 rounded-full"
                       style={{ width: `${progress}%` }}
                     />
                   </div>
