@@ -117,37 +117,54 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* WINTER BLANKET (KAMBAL) DISTRIBUTION FOR ROADSIDE HOMELESS (₹460) */}
       {winterBlanketItem && (
-        <div className="max-w-7xl mx-auto w-full px-2 sm:px-4 pb-2">
+        <div className="max-w-7xl mx-auto w-full px-2 sm:px-4 pt-1 pb-2">
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#0f172a] via-[#134e4a] to-[#082f49] p-4 sm:p-6 text-white border border-teal-400/30 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-30px' }}
+            transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+            whileHover={{ y: -2 }}
+            className="rounded-3xl bg-gradient-to-br from-[#063223] via-[#084c36] to-[#2c1a0e] p-4 sm:p-6 text-[#FAF8F5] border border-[#FDB813]/35 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 group"
           >
-            <div className="absolute top-0 left-0 w-72 h-72 bg-sky-400/10 rounded-full blur-3xl pointer-events-none -ml-20 -mt-20" />
+            {/* Subtle Animated Warm Aura */}
+            <motion.div
+              animate={{ scale: [1, 1.15, 1], opacity: [0.16, 0.28, 0.16] }}
+              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute -top-16 -left-16 w-72 h-72 bg-gradient-to-br from-[#FDB813] to-orange-500 rounded-full blur-3xl pointer-events-none"
+            />
+            <motion.div
+              animate={{ scale: [1.1, 0.95, 1.1], opacity: [0.12, 0.22, 0.12] }}
+              transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute -bottom-20 -right-16 w-72 h-72 bg-emerald-400 rounded-full blur-3xl pointer-events-none"
+            />
 
-            <div className="flex items-center gap-4 text-left z-10">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-white/25 shrink-0 shadow-md bg-white/10">
+            <div className="flex items-center gap-4 sm:gap-5 text-left z-10">
+              <motion.div
+                whileHover={{ scale: 1.06, rotate: -1 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 20 }}
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-[#FDB813]/50 shrink-0 shadow-lg bg-[#042419]"
+              >
                 <img
                   src={winterBlanketItem.image || '/uploads/winter_blanket_seva.jpg'}
                   alt="Winter Warm Blanket Distribution"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-              </div>
+              </motion.div>
               <div>
-                <div className="flex items-center gap-2 flex-wrap mb-1">
-                  <span className="bg-sky-300 text-slate-950 font-bold text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full uppercase tracking-wider font-mono flex items-center gap-1.5">
-                    <span>❄️</span>
+                <div className="flex items-center gap-2 flex-wrap mb-1.5">
+                  <span className="bg-gradient-to-r from-[#FDB813] to-amber-300 text-neutral-950 font-extrabold text-[10px] sm:text-xs px-3 py-0.5 rounded-full uppercase tracking-wider font-mono flex items-center gap-1.5 shadow-sm">
+                    <span className="w-1.5 h-1.5 rounded-full bg-orange-700 animate-ping" />
                     <span>Winter Night Relief • Active Drive</span>
                   </span>
-                  <span className="text-teal-200 text-xs font-medium">
-                    Roadside Homeless & Hospital Attendants • Jaipur
+                  <span className="text-amber-200/90 text-xs font-medium">
+                    Roadside Homeless &amp; Hospital Attendants • Jaipur
                   </span>
                 </div>
-                <h3 className="text-lg sm:text-2xl font-bold tracking-tight text-white">
-                  Winter Kambal (Warm Blanket) Seva — ₹460 / Blanket
+                <h3 className="text-lg sm:text-2xl font-extrabold tracking-tight text-[#FAF8F5]">
+                  Winter Kambal (Warm Blanket) Seva —{' '}
+                  <span className="text-[#FDB813]">₹460</span> / Blanket
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-200/90 mt-0.5 max-w-2xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-emerald-100/85 mt-1 max-w-2xl leading-relaxed">
                   {language === 'hi'
                     ? 'इस सर्दी में सड़क किनारे और अस्पतालों के बाहर खुले आसमान के नीचे सोने वाले बेसहारा लोगों को मोटा गरम कंबल (₹460 प्रति कंबल) रात में प्रत्यक्ष वितरित किया जा रहा है।'
                     : language === 'hinglish'
@@ -158,7 +175,10 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="flex items-center gap-2.5 shrink-0 z-10 w-full md:w-auto">
-              <button
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.96 }}
                 onClick={() =>
                   onOpenSponsorModal(winterBlanketItem, {
                     name: currentUser?.fullName || '',
@@ -166,11 +186,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                     quantity: 1,
                   })
                 }
-                className="flex-1 md:flex-none bg-[#FDB813] hover:bg-amber-400 text-neutral-950 font-bold text-xs sm:text-sm px-5 py-3 rounded-full transition-all shadow-md active:scale-95 cursor-pointer text-center"
+                className="flex-1 md:flex-none bg-gradient-to-r from-[#FDB813] via-amber-400 to-[#FDB813] bg-[length:200%_100%] hover:bg-right text-neutral-950 font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-full transition-all duration-500 shadow-lg shadow-amber-500/20 cursor-pointer text-center"
               >
                 Donate 1 Blanket (₹460)
-              </button>
-              <button
+              </motion.button>
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.96 }}
                 onClick={() =>
                   onOpenSponsorModal(winterBlanketItem, {
                     name: currentUser?.fullName || '',
@@ -178,10 +201,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                     quantity: 5,
                   })
                 }
-                className="flex-1 md:flex-none bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-full border border-white/25 transition-all cursor-pointer text-center"
+                className="flex-1 md:flex-none bg-white/10 hover:bg-white/20 text-[#FAF8F5] font-semibold text-xs sm:text-sm px-4 py-3.5 rounded-full border border-amber-300/35 backdrop-blur-sm transition-all cursor-pointer text-center"
               >
                 Sponsor 5 (₹2,300)
-              </button>
+              </motion.button>
             </div>
           </motion.div>
         </div>

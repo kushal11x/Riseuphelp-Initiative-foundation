@@ -158,25 +158,25 @@ export const WinterHeaterCampaign: React.FC<WinterHeaterCampaignProps> = ({
     >
       {/* 1. MAIN CAMPAIGN HERO BANNER WITH ANIMATED COLOR GLOW */}
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-40px' }}
-        transition={{ duration: 0.55 }}
-        className="rounded-3xl bg-gradient-to-br from-[#063a29] via-[#084c36] to-[#3b1d0a] text-white border border-amber-400/40 shadow-2xl overflow-hidden relative"
+        transition={{ type: 'spring', stiffness: 250, damping: 24 }}
+        className="rounded-3xl bg-gradient-to-br from-[#063223] via-[#084c36] to-[#3a1d0b] text-white border border-[#FDB813]/40 shadow-2xl overflow-hidden relative"
       >
         {/* Animated Warm Color Glows */}
         <motion.div
           animate={{
-            scale: [1, 1.18, 1],
-            opacity: [0.22, 0.38, 0.22],
+            scale: [1, 1.2, 1],
+            opacity: [0.22, 0.4, 0.22],
           }}
           transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute -top-24 -right-24 w-96 h-96 bg-gradient-to-br from-orange-500 to-amber-400 rounded-full blur-3xl pointer-events-none"
         />
         <motion.div
           animate={{
-            scale: [1.1, 0.95, 1.1],
-            opacity: [0.16, 0.28, 0.16],
+            scale: [1.1, 0.92, 1.1],
+            opacity: [0.16, 0.3, 0.16],
           }}
           transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute -bottom-24 -left-24 w-80 h-80 bg-gradient-to-tr from-[#FDB813] to-emerald-400 rounded-full blur-3xl pointer-events-none"
@@ -189,12 +189,12 @@ export const WinterHeaterCampaign: React.FC<WinterHeaterCampaignProps> = ({
               animate={{
                 boxShadow: [
                   '0 0 0px rgba(249,115,22,0)',
-                  '0 0 18px rgba(249,115,22,0.4)',
+                  '0 0 20px rgba(253,184,19,0.45)',
                   '0 0 0px rgba(249,115,22,0)',
                 ],
               }}
-              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500/25 to-amber-500/20 border border-orange-400/50 text-amber-200 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase"
+              transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500/25 via-amber-500/20 to-orange-500/25 border border-[#FDB813]/50 text-amber-200 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase backdrop-blur-sm"
             >
               <Flame className="w-3.5 h-3.5 text-orange-400 fill-orange-400 animate-pulse" />
               <span>Bring Warmth This Winter ❤️ • Kachi Basti Relief</span>
@@ -211,7 +211,7 @@ export const WinterHeaterCampaign: React.FC<WinterHeaterCampaignProps> = ({
               This winter, your small contribution can bring warmth and comfort to a family in need.
             </p>
 
-            <div className="inline-flex items-center gap-2.5 bg-[#FAF8F5] text-[#084c36] px-4 py-2 rounded-2xl shadow-md border border-[#FDB813]/70">
+            <div className="inline-flex items-center gap-2.5 bg-[#FAF8F5] text-[#084c36] px-4 py-2 rounded-2xl shadow-lg border border-[#FDB813]/75">
               <span className="w-2.5 h-2.5 rounded-full bg-orange-600 animate-ping" />
               <span className="text-xs sm:text-sm font-extrabold tracking-tight">
                 Donate One Heater – Just ₹350
@@ -221,10 +221,10 @@ export const WinterHeaterCampaign: React.FC<WinterHeaterCampaignProps> = ({
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <motion.button
                 type="button"
-                whileHover={{ scale: 1.03 }}
+                whileHover={{ scale: 1.04, y: -1 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={() => triggerDonation(1)}
-                className="bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500 bg-[length:200%_100%] hover:bg-right text-neutral-950 font-extrabold text-sm px-6 py-3.5 rounded-full shadow-lg shadow-orange-500/25 transition-all duration-500 cursor-pointer flex items-center gap-2"
+                className="relative overflow-hidden bg-gradient-to-r from-[#FDB813] via-orange-400 to-[#FDB813] bg-[length:200%_100%] hover:bg-right text-neutral-950 font-extrabold text-sm px-6 py-3.5 rounded-full shadow-lg shadow-orange-500/25 transition-all duration-500 cursor-pointer flex items-center gap-2"
               >
                 <Heart className="w-4 h-4 fill-neutral-950" />
                 <span>Donate Now (₹350)</span>
@@ -232,11 +232,11 @@ export const WinterHeaterCampaign: React.FC<WinterHeaterCampaignProps> = ({
 
               <motion.button
                 type="button"
-                whileHover={{ scale: 1.02 }}
+                whileHover={{ scale: 1.03, y: -1 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={handleToggleDetails}
                 aria-expanded={isDetailsOpen}
-                className="bg-white/15 hover:bg-white/25 text-white font-bold text-sm px-6 py-3.5 rounded-full border border-amber-300/45 transition-all cursor-pointer flex items-center gap-2 backdrop-blur-sm shadow-md"
+                className="bg-white/12 hover:bg-white/22 text-[#FAF8F5] font-bold text-sm px-6 py-3.5 rounded-full border border-[#FDB813]/45 transition-all cursor-pointer flex items-center gap-2 backdrop-blur-md shadow-md"
               >
                 <Sparkles className="w-4 h-4 text-[#FDB813]" />
                 <span>
@@ -251,10 +251,10 @@ export const WinterHeaterCampaign: React.FC<WinterHeaterCampaignProps> = ({
 
               <motion.button
                 type="button"
-                whileHover={{ scale: 1.03 }}
+                whileHover={{ scale: 1.03, y: -1 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={handleWatchVideo}
-                className="bg-orange-500/20 hover:bg-orange-500/35 text-amber-100 font-bold text-sm px-5 py-3.5 rounded-full border border-orange-400/50 transition-all cursor-pointer flex items-center gap-2 backdrop-blur-sm"
+                className="bg-orange-500/20 hover:bg-orange-500/35 text-amber-100 font-bold text-sm px-5 py-3.5 rounded-full border border-orange-400/50 transition-all cursor-pointer flex items-center gap-2 backdrop-blur-md"
               >
                 <PlayCircle className="w-4 h-4 text-[#FDB813]" />
                 <span>Watch Video</span>
@@ -265,26 +265,27 @@ export const WinterHeaterCampaign: React.FC<WinterHeaterCampaignProps> = ({
           {/* Right Banner Visual */}
           <div className="lg:col-span-5">
             <motion.div
-              whileHover={{ scale: 1.015 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-              className="relative rounded-2xl overflow-hidden border-2 border-[#FDB813]/50 shadow-2xl aspect-[4/3] bg-[#042b1e]"
+              animate={{ y: [0, -4, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+              whileHover={{ scale: 1.02 }}
+              className="relative rounded-2xl overflow-hidden border-2 border-[#FDB813]/55 shadow-2xl shadow-orange-950/50 aspect-[4/3] bg-[#042b1e]"
             >
               <img
                 src="/uploads/winter_heater_seva.jpg"
                 alt="Rise Up Help Initiative Foundation Winter Room Heater"
                 className="w-full h-full object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-              <div className="absolute bottom-3 left-3 right-3 bg-black/60 backdrop-blur-md border border-white/20 rounded-xl p-3 flex items-center justify-between gap-3">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+              <div className="absolute bottom-3 left-3 right-3 bg-black/55 backdrop-blur-md border border-[#FDB813]/30 rounded-xl p-3 flex items-center justify-between gap-3">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#FDB813]">
                     Kachi Basti Winter Drive
                   </p>
-                  <p className="text-xs sm:text-sm font-semibold text-white">
+                  <p className="text-xs sm:text-sm font-semibold text-[#FAF8F5]">
                     Safe Room Heaters for Slum Households
                   </p>
                 </div>
-                <span className="shrink-0 bg-gradient-to-r from-orange-500 to-amber-500 text-neutral-950 font-extrabold text-xs px-3 py-1.5 rounded-lg shadow">
+                <span className="shrink-0 bg-gradient-to-r from-[#FDB813] to-orange-500 text-neutral-950 font-extrabold text-xs px-3 py-1.5 rounded-lg shadow">
                   ₹350 / Unit
                 </span>
               </div>
@@ -396,7 +397,7 @@ export const WinterHeaterCampaign: React.FC<WinterHeaterCampaignProps> = ({
                       </span>
                     </div>
 
-                    {/* Preset Heater Tiers with Color Animations */}
+                    {/* Preset Heater Tiers with Smooth layoutId Color Animation */}
                     <div className="grid grid-cols-2 gap-3">
                       {PRESET_TIERS.map((tier) => {
                         const isSelected = selectedPreset === tier.heaters && !isCustomActive;
@@ -407,31 +408,40 @@ export const WinterHeaterCampaign: React.FC<WinterHeaterCampaignProps> = ({
                             whileHover={{ y: -2, scale: 1.02 }}
                             whileTap={{ scale: 0.97 }}
                             onClick={() => handleSelectPreset(tier.heaters)}
-                            className={`rounded-2xl p-3.5 sm:p-4 text-left border-2 transition-all duration-300 cursor-pointer relative overflow-hidden ${
+                            className={`rounded-2xl p-3.5 sm:p-4 text-left border-2 transition-colors duration-300 cursor-pointer relative overflow-hidden ${
                               isSelected
-                                ? 'bg-gradient-to-br from-[#084c36] via-[#0c5e43] to-[#9a3412] text-white border-[#FDB813] shadow-lg shadow-orange-500/20'
-                                : 'bg-[#FAF8F5] hover:bg-gradient-to-br hover:from-orange-50 hover:to-amber-50 text-neutral-900 border-neutral-200 hover:border-orange-400'
+                                ? 'text-white border-[#FDB813] shadow-lg shadow-orange-500/20'
+                                : 'bg-[#FAF8F5] hover:bg-orange-50/70 text-neutral-900 border-neutral-200 hover:border-orange-300'
                             }`}
                           >
-                            <div className="flex items-center justify-between gap-1 mb-1">
-                              <span
-                                className={`text-xs font-bold ${
-                                  isSelected ? 'text-[#FDB813]' : 'text-orange-700'
+                            {isSelected && (
+                              <motion.div
+                                layoutId="activeHeaterTierBg"
+                                transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                                className="absolute inset-0 bg-gradient-to-br from-[#084c36] via-[#0d6246] to-[#9a3412] z-0"
+                              />
+                            )}
+                            <div className="relative z-10">
+                              <div className="flex items-center justify-between gap-1 mb-1">
+                                <span
+                                  className={`text-xs font-bold ${
+                                    isSelected ? 'text-[#FDB813]' : 'text-orange-700'
+                                  }`}
+                                >
+                                  {tier.label}
+                                </span>
+                                {isSelected && <CheckCircle2 className="w-4 h-4 text-[#FDB813]" />}
+                              </div>
+                              <div className="text-xl sm:text-2xl font-extrabold">
+                                ₹{tier.amount.toLocaleString('en-IN')}
+                              </div>
+                              <div
+                                className={`text-[11px] mt-0.5 ${
+                                  isSelected ? 'text-amber-100' : 'text-neutral-500'
                                 }`}
                               >
-                                {tier.label}
-                              </span>
-                              {isSelected && <CheckCircle2 className="w-4 h-4 text-[#FDB813]" />}
-                            </div>
-                            <div className="text-xl sm:text-2xl font-extrabold">
-                              ₹{tier.amount.toLocaleString('en-IN')}
-                            </div>
-                            <div
-                              className={`text-[11px] mt-0.5 ${
-                                isSelected ? 'text-amber-100' : 'text-neutral-500'
-                              }`}
-                            >
-                              {tier.tag}
+                                {tier.tag}
+                              </div>
                             </div>
                           </motion.button>
                         );
