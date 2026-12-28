@@ -3,17 +3,54 @@ import React, { useEffect, useRef } from 'react';
 interface Snowflake {
   x: number;
   y: number;
-  radius: number;
+  size: number;
   speedY: number;
   swayAmp: number;
   swayFreq: number;
   phase: number;
-  opacity: number;
-  isCrystal: boolean;
-  rotation: number;
-  rotSpeed: number;
-  color: string;
-  halo: string;
+  alpha: number;
+  spriteIdx: number;
+}
+
+function createOrbSprite(coreColor: string, haloColor: string): HTMLCanvasElement {
+  const c = document.createElement('canvas');
+  c.width = 32;
+  c.height = 32;
+  const g = c.getContext('2d');
+  if (g) {
+    const grad = g.createRadialGradient(16, 16, 0, 16, 16, 15);
+    grad.addColorStop(0, `rgba(${coreColor}, 1)`);
+    grad.addColorStop(0.42, `rgba(${haloColor}, 0.55)`);
+    grad.addColorStop(1, `rgba(${haloColor}, 0)`);
+    g.fillStyle = grad;
+    g.beginPath();
+    g.arc(16, 16, 15, 0, Math.PI * 2);
+    g.fill();
+  }
+  return c;
+}
+
+function createCrystalSprite(coreColor: string, haloColor: string): HTMLCanvasElement {
+  const c = document.createElement('canvas');
+  c.width = 32;
+  c.height = 32;
+  const g = c.getContext('2d');
+  if (g) {
+    g.translate(16, 16);
+    g.strokeStyle = `rgba(${coreColor}, 0.95)`;
+    g.shadowColor = `rgba(${haloColor}, 0.7)`;
+    g.shadowBlur = 4;
+    g.lineWidth = 1.6;
+    g.lineCap = 'round';
+    for (let k = 0; k < 3; k++) {
+      g.rotate(Math.PI / 3);
+      g.beginPath();
+      g.moveTo(-10, 0);
+      g.lineTo(10, 0);
+      g.stroke();
+    }
+  }
+  return c;
 }
 
 export const WinterSnowfall: React.FC = () => {
@@ -28,40 +65,36 @@ export const WinterSnowfall: React.FC = () => {
 
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
+
+    // Pre-render 3 lightweight 32x32 sprites once (zero per-frame gradient/shadow allocations)
+    const sprites = [
+      createOrbSprite('255, 255, 255', '125, 211, 252'),
+      createOrbSprite('224, 242, 254', '56, 189, 248'),
+      createCrystalSprite('255, 255, 255', '56, 189, 248'),
+    ];
 
     let animId = 0;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
     const isMobile = width < 640;
-    const flakeCount = isMobile ? 40 : 75;
-
-    const palette = [
-      { color: '255, 255, 255', halo: '125, 211, 252' }, // crisp white + sky-300 halo (visible on light & dark)
-      { color: '224, 242, 254', halo: '56, 189, 248' },  // icy sky-100 + sky-400 halo
-      { color: '186, 230, 253', halo: '14, 165, 233' },  // frost sky-200 + sky-500 halo
-    ];
+    const flakeCount = isMobile ? 24 : 42;
 
     const createFlake = (randomY = false): Snowflake => {
-      const radius = 2.0 + Math.random() * 3.4;
-      const isCrystal = Math.random() > 0.72;
-      const pick = palette[Math.floor(Math.random() * palette.length)];
+      const isCrystal = Math.random() > 0.7;
+      const size = isCrystal ? 12 + Math.random() * 8 : 7 + Math.random() * 9;
       return {
         x: Math.random() * width,
-        y: randomY ? Math.random() * height : -15 - Math.random() * 50,
-        radius,
-        speedY: 0.55 + Math.random() * 1.15 + radius * 0.1,
-        swayAmp: 0.4 + Math.random() * 0.9,
-        swayFreq: 0.008 + Math.random() * 0.015,
+        y: randomY ? Math.random() * height : -20 - Math.random() * 40,
+        size,
+        speedY: 32 + Math.random() * 42, // pixels per second
+        swayAmp: 0.25 + Math.random() * 0.55,
+        swayFreq: 0.8 + Math.random() * 1.1,
         phase: Math.random() * Math.PI * 2,
-        opacity: 0.55 + Math.random() * 0.4,
-        isCrystal,
-        rotation: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.018,
-        color: pick.color,
-        halo: pick.halo,
+        alpha: 0.55 + Math.random() * 0.4,
+        spriteIdx: isCrystal ? 2 : Math.random() > 0.45 ? 0 : 1,
       };
     };
 
@@ -69,75 +102,46 @@ export const WinterSnowfall: React.FC = () => {
       createFlake(true)
     );
 
-    const drawCrystal = (f: Snowflake) => {
-      ctx.save();
-      ctx.translate(f.x, f.y);
-      ctx.rotate(f.rotation);
-      const r = f.radius * 1.7;
-      ctx.strokeStyle = `rgba(${f.color}, ${f.opacity})`;
-      ctx.shadowColor = `rgba(${f.halo}, 0.65)`;
-      ctx.shadowBlur = 6;
-      ctx.lineWidth = 1.15;
-      ctx.lineCap = 'round';
-
-      for (let k = 0; k < 3; k++) {
-        ctx.rotate(Math.PI / 3);
-        ctx.beginPath();
-        ctx.moveTo(-r, 0);
-        ctx.lineTo(r, 0);
-        ctx.stroke();
-      }
-      ctx.restore();
-    };
-
     const handleResize = () => {
       if (!canvas) return;
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
     };
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
 
-    let tick = 0;
-    const render = () => {
+    let lastTime = performance.now();
+    let elapsed = 0;
+
+    const render = (now: number) => {
+      animId = requestAnimationFrame(render);
       if (document.hidden) {
-        animId = requestAnimationFrame(render);
+        lastTime = now;
         return;
       }
 
-      tick += 1;
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      elapsed += dt;
+
       ctx.clearRect(0, 0, width, height);
 
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
-        f.y += f.speedY;
-        f.x += Math.sin(tick * f.swayFreq + f.phase) * f.swayAmp;
-        f.rotation += f.rotSpeed;
+        f.y += f.speedY * dt;
+        f.x += Math.sin(elapsed * f.swayFreq + f.phase) * f.swayAmp;
 
-        if (f.y > height + 16) {
+        if (f.y > height + 20) {
           flakes[i] = createFlake(false);
           continue;
         }
-        if (f.x > width + 14) f.x = -14;
-        if (f.x < -14) f.x = width + 14;
+        if (f.x > width + 16) f.x = -16;
+        if (f.x < -16) f.x = width + 16;
 
-        if (f.isCrystal) {
-          drawCrystal(f);
-        } else {
-          const outerR = f.radius * 2.2;
-          const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, outerR);
-          grad.addColorStop(0, `rgba(${f.color}, ${f.opacity})`);
-          grad.addColorStop(0.45, `rgba(${f.halo}, ${f.opacity * 0.55})`);
-          grad.addColorStop(1, `rgba(${f.halo}, 0)`);
-
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, outerR, 0, Math.PI * 2);
-          ctx.fillStyle = grad;
-          ctx.fill();
-        }
+        ctx.globalAlpha = f.alpha;
+        ctx.drawImage(sprites[f.spriteIdx], f.x, f.y, f.size, f.size);
       }
-
-      animId = requestAnimationFrame(render);
+      ctx.globalAlpha = 1;
     };
 
     animId = requestAnimationFrame(render);
@@ -153,6 +157,7 @@ export const WinterSnowfall: React.FC = () => {
       ref={canvasRef}
       aria-hidden="true"
       className="fixed inset-0 w-full h-full pointer-events-none z-40"
+      style={{ contain: 'strict', willChange: 'transform' }}
     />
   );
 };

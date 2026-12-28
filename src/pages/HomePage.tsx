@@ -126,16 +126,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             whileHover={{ y: -2 }}
             className="rounded-3xl bg-gradient-to-br from-[#0a1e2e] via-[#0b3d44] to-[#084c36] p-4 sm:p-6 text-[#FAF8F5] border border-sky-300/35 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 group"
           >
-            {/* Subtle Animated Winter Frost Aura */}
-            <motion.div
-              animate={{ scale: [1, 1.15, 1], opacity: [0.18, 0.3, 0.18] }}
-              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -top-16 -left-16 w-72 h-72 bg-gradient-to-br from-sky-300 to-cyan-400 rounded-full blur-3xl pointer-events-none"
+            {/* Subtle Static Winter Frost Aura (zero GPU repaint) */}
+            <div
+              className="absolute -top-16 -left-16 w-72 h-72 rounded-full pointer-events-none opacity-25"
+              style={{ background: 'radial-gradient(circle, rgba(125,211,252,0.7) 0%, transparent 70%)' }}
             />
-            <motion.div
-              animate={{ scale: [1.1, 0.95, 1.1], opacity: [0.14, 0.24, 0.14] }}
-              transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -bottom-20 -right-16 w-72 h-72 bg-amber-300 rounded-full blur-3xl pointer-events-none"
+            <div
+              className="absolute -bottom-20 -right-16 w-72 h-72 rounded-full pointer-events-none opacity-20"
+              style={{ background: 'radial-gradient(circle, rgba(253,224,71,0.65) 0%, transparent 70%)' }}
             />
 
             <div className="flex items-center gap-4 sm:gap-5 text-left z-10">

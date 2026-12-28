@@ -164,41 +164,23 @@ export const WinterHeaterCampaign: React.FC<WinterHeaterCampaignProps> = ({
         transition={{ type: 'spring', stiffness: 250, damping: 24 }}
         className="rounded-3xl bg-gradient-to-br from-[#091e2c] via-[#0a3c3b] to-[#084c36] text-white border border-sky-300/35 shadow-2xl overflow-hidden relative"
       >
-        {/* Animated Frost + Warm Hearth Glows */}
-        <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.2, 0.36, 0.2],
-          }}
-          transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -top-24 -right-24 w-96 h-96 bg-gradient-to-br from-orange-400 to-amber-300 rounded-full blur-3xl pointer-events-none"
+        {/* Lightweight Static Frost + Warm Hearth Glows (zero GPU repaint) */}
+        <div
+          className="absolute -top-24 -right-24 w-96 h-96 rounded-full pointer-events-none opacity-30"
+          style={{ background: 'radial-gradient(circle, rgba(251,146,60,0.7) 0%, transparent 70%)' }}
         />
-        <motion.div
-          animate={{
-            scale: [1.1, 0.92, 1.1],
-            opacity: [0.18, 0.32, 0.18],
-          }}
-          transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -bottom-24 -left-24 w-80 h-80 bg-gradient-to-tr from-sky-400 to-cyan-300 rounded-full blur-3xl pointer-events-none"
+        <div
+          className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full pointer-events-none opacity-25"
+          style={{ background: 'radial-gradient(circle, rgba(56,189,248,0.65) 0%, transparent 70%)' }}
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-8 lg:p-10 items-center relative z-10">
           {/* Left Banner Copy */}
           <div className="lg:col-span-7 space-y-4">
-            <motion.div
-              animate={{
-                boxShadow: [
-                  '0 0 0px rgba(249,115,22,0)',
-                  '0 0 20px rgba(253,184,19,0.45)',
-                  '0 0 0px rgba(249,115,22,0)',
-                ],
-              }}
-              transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500/25 via-amber-500/20 to-orange-500/25 border border-[#FDB813]/50 text-amber-200 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase backdrop-blur-sm"
-            >
-              <Flame className="w-3.5 h-3.5 text-orange-400 fill-orange-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500/25 via-amber-500/20 to-orange-500/25 border border-[#FDB813]/50 text-amber-200 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase backdrop-blur-sm">
+              <Flame className="w-3.5 h-3.5 text-orange-400 fill-orange-400" />
               <span>Bring Warmth This Winter ❤️ • Kachi Basti Relief</span>
-            </motion.div>
+            </div>
 
             <h2 className="text-2xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight leading-[1.12] text-[#FAF8F5]">
               BE SOMEONE&apos;S WARMTH{' '}
@@ -265,9 +247,8 @@ export const WinterHeaterCampaign: React.FC<WinterHeaterCampaignProps> = ({
           {/* Right Banner Visual */}
           <div className="lg:col-span-5">
             <motion.div
-              animate={{ y: [0, -4, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
               whileHover={{ scale: 1.02 }}
+              transition={{ type: 'spring', stiffness: 280, damping: 22 }}
               className="relative rounded-2xl overflow-hidden border-2 border-[#FDB813]/55 shadow-2xl shadow-orange-950/50 aspect-[4/3] bg-[#042b1e]"
             >
               <img
@@ -609,11 +590,6 @@ export const WinterHeaterCampaign: React.FC<WinterHeaterCampaignProps> = ({
                 transition={{ duration: 0.45, delay: 0.28 }}
                 className="rounded-3xl bg-gradient-to-r from-[#084c36] via-[#b45309] to-[#ea580c] p-6 sm:p-10 text-center text-white shadow-xl border border-[#FDB813]/50 relative overflow-hidden"
               >
-                <motion.div
-                  animate={{ x: ['-20%', '20%', '-20%'], opacity: [0.15, 0.3, 0.15] }}
-                  transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-amber-300/25 to-transparent pointer-events-none"
-                />
                 <div className="relative z-10 max-w-2xl mx-auto space-y-3">
                   <h3 className="text-xl sm:text-3xl font-extrabold tracking-tight text-[#FAF8F5]">
                     DON&apos;T LET THE COLD WIN. BE SOMEONE&apos;S WARMTH.
