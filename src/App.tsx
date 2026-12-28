@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { PreloaderIntro } from './components/PreloaderIntro';
 import { AmbientBackgroundCanvas } from './components/AmbientBackgroundCanvas';
+import { WinterSnowfall } from './components/WinterSnowfall';
 import { RecentDonationsTicker } from './components/RecentDonationsTicker';
 import { ChildSpotlightModal } from './components/ChildSpotlightModal';
 import { AdminPortalModal } from './components/AdminPortalModal';
@@ -1003,6 +1004,7 @@ export function App() {
 
       {/* Ambient Animated Luxury Background Canvas */}
       <AmbientBackgroundCanvas />
+      <WinterSnowfall />
 
       {/* Live Real Verified Recent Donations Activity Ticker */}
       <RecentDonationsTicker

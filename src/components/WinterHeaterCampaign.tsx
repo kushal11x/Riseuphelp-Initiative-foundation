@@ -156,30 +156,30 @@ export const WinterHeaterCampaign: React.FC<WinterHeaterCampaignProps> = ({
       aria-label="Bring Warmth This Winter — Winter Heater Donation Campaign"
       className="max-w-7xl mx-auto w-full px-2 sm:px-4 py-2 sm:py-4"
     >
-      {/* 1. MAIN CAMPAIGN HERO BANNER WITH ANIMATED COLOR GLOW */}
+      {/* 1. MAIN CAMPAIGN HERO BANNER WITH COOL WINTER FROST & WARM HEARTH GLOW */}
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-40px' }}
         transition={{ type: 'spring', stiffness: 250, damping: 24 }}
-        className="rounded-3xl bg-gradient-to-br from-[#063223] via-[#084c36] to-[#3a1d0b] text-white border border-[#FDB813]/40 shadow-2xl overflow-hidden relative"
+        className="rounded-3xl bg-gradient-to-br from-[#091e2c] via-[#0a3c3b] to-[#084c36] text-white border border-sky-300/35 shadow-2xl overflow-hidden relative"
       >
-        {/* Animated Warm Color Glows */}
+        {/* Animated Frost + Warm Hearth Glows */}
         <motion.div
           animate={{
             scale: [1, 1.2, 1],
-            opacity: [0.22, 0.4, 0.22],
+            opacity: [0.2, 0.36, 0.2],
           }}
           transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -top-24 -right-24 w-96 h-96 bg-gradient-to-br from-orange-500 to-amber-400 rounded-full blur-3xl pointer-events-none"
+          className="absolute -top-24 -right-24 w-96 h-96 bg-gradient-to-br from-orange-400 to-amber-300 rounded-full blur-3xl pointer-events-none"
         />
         <motion.div
           animate={{
             scale: [1.1, 0.92, 1.1],
-            opacity: [0.16, 0.3, 0.16],
+            opacity: [0.18, 0.32, 0.18],
           }}
           transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -bottom-24 -left-24 w-80 h-80 bg-gradient-to-tr from-[#FDB813] to-emerald-400 rounded-full blur-3xl pointer-events-none"
+          className="absolute -bottom-24 -left-24 w-80 h-80 bg-gradient-to-tr from-sky-400 to-cyan-300 rounded-full blur-3xl pointer-events-none"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-8 lg:p-10 items-center relative z-10">

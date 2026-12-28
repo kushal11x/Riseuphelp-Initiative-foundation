@@ -124,25 +124,25 @@ export const HomePage: React.FC<HomePageProps> = ({
             viewport={{ once: true, margin: '-30px' }}
             transition={{ type: 'spring', stiffness: 260, damping: 24 }}
             whileHover={{ y: -2 }}
-            className="rounded-3xl bg-gradient-to-br from-[#063223] via-[#084c36] to-[#2c1a0e] p-4 sm:p-6 text-[#FAF8F5] border border-[#FDB813]/35 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 group"
+            className="rounded-3xl bg-gradient-to-br from-[#0a1e2e] via-[#0b3d44] to-[#084c36] p-4 sm:p-6 text-[#FAF8F5] border border-sky-300/35 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 group"
           >
-            {/* Subtle Animated Warm Aura */}
+            {/* Subtle Animated Winter Frost Aura */}
             <motion.div
-              animate={{ scale: [1, 1.15, 1], opacity: [0.16, 0.28, 0.16] }}
+              animate={{ scale: [1, 1.15, 1], opacity: [0.18, 0.3, 0.18] }}
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -top-16 -left-16 w-72 h-72 bg-gradient-to-br from-[#FDB813] to-orange-500 rounded-full blur-3xl pointer-events-none"
+              className="absolute -top-16 -left-16 w-72 h-72 bg-gradient-to-br from-sky-300 to-cyan-400 rounded-full blur-3xl pointer-events-none"
             />
             <motion.div
-              animate={{ scale: [1.1, 0.95, 1.1], opacity: [0.12, 0.22, 0.12] }}
+              animate={{ scale: [1.1, 0.95, 1.1], opacity: [0.14, 0.24, 0.14] }}
               transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -bottom-20 -right-16 w-72 h-72 bg-emerald-400 rounded-full blur-3xl pointer-events-none"
+              className="absolute -bottom-20 -right-16 w-72 h-72 bg-amber-300 rounded-full blur-3xl pointer-events-none"
             />
 
             <div className="flex items-center gap-4 sm:gap-5 text-left z-10">
               <motion.div
                 whileHover={{ scale: 1.06, rotate: -1 }}
                 transition={{ type: 'spring', stiffness: 320, damping: 20 }}
-                className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-[#FDB813]/50 shrink-0 shadow-lg bg-[#042419]"
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-sky-200/50 shrink-0 shadow-lg bg-[#061824]"
               >
                 <img
                   src={winterBlanketItem.image || '/uploads/winter_blanket_seva.jpg'}
@@ -152,11 +152,11 @@ export const HomePage: React.FC<HomePageProps> = ({
               </motion.div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap mb-1.5">
-                  <span className="bg-gradient-to-r from-[#FDB813] to-amber-300 text-neutral-950 font-extrabold text-[10px] sm:text-xs px-3 py-0.5 rounded-full uppercase tracking-wider font-mono flex items-center gap-1.5 shadow-sm">
-                    <span className="w-1.5 h-1.5 rounded-full bg-orange-700 animate-ping" />
+                  <span className="bg-gradient-to-r from-sky-200 to-cyan-100 text-slate-950 font-extrabold text-[10px] sm:text-xs px-3 py-0.5 rounded-full uppercase tracking-wider font-mono flex items-center gap-1.5 shadow-sm">
+                    <span>❄️</span>
                     <span>Winter Night Relief • Active Drive</span>
                   </span>
-                  <span className="text-amber-200/90 text-xs font-medium">
+                  <span className="text-sky-200/90 text-xs font-medium">
                     Roadside Homeless &amp; Hospital Attendants • Jaipur
                   </span>
                 </div>
